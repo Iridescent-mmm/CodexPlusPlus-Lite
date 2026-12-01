@@ -1,0 +1,696 @@
+/*
+ * Codex++ Lite — 新手友好极简界面样式
+ * 沿用 cursor-ui.css 的深浅色 HSL 变量，保证明暗主题与现有组件无缝融合。
+ */
+
+:root .shell {
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+
+/* ── 左侧极简导航栏 ───────────────────────────────────────────── */
+
+:root .shell .lite-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 10px 12px;
+  gap: 10px;
+  border-right: 1px solid hsl(var(--sidebar-border));
+  background: hsl(var(--sidebar-bg));
+  overflow: hidden;
+  user-select: none;
+}
+
+:root .shell .lite-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid hsl(var(--sidebar-border) / 0.7);
+}
+
+:root .shell .lite-brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+:root .shell .lite-brand-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+:root .shell .lite-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.01em;
+}
+
+:root .shell .lite-brand-badge {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: hsl(var(--status-success) / 0.14);
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-brand-sub {
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root .shell .lite-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 2px;
+}
+
+:root .shell .lite-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+:root .shell .lite-nav-item svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+:root .shell .lite-nav-item:hover {
+  background: hsl(var(--accent) / 0.7);
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-nav-item.active {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+:root .shell .lite-nav-item.active svg {
+  opacity: 1;
+}
+
+/* ── 侧栏底部 Codex 快捷控制卡 ────────────────────────────────── */
+
+:root .shell .lite-codex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px;
+  border-radius: 11px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+
+:root .shell .lite-codex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:root .shell .lite-codex-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  min-width: 0;
+}
+
+:root .shell .lite-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground) / 0.45);
+  flex: 0 0 auto;
+}
+
+:root .shell .lite-status-dot.is-ok {
+  background: hsl(var(--status-success));
+  box-shadow: 0 0 0 3px hsl(var(--status-success) / 0.18);
+}
+
+:root .shell .lite-status-dot.is-warn {
+  background: hsl(var(--status-warning));
+  box-shadow: 0 0 0 3px hsl(var(--status-warning) / 0.18);
+}
+
+:root .shell .lite-codex-actions {
+  display: flex;
+  gap: 6px;
+}
+
+:root .shell .lite-codex-actions .cx-primary,
+:root .shell .lite-codex-actions .cx-secondary {
+  flex: 1 1 auto;
+  justify-content: center;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+:root .shell .lite-codex-stop {
+  flex: 0 0 auto !important;
+  width: 32px;
+  padding: 0 !important;
+}
+
+:root .shell .lite-side-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid hsl(var(--sidebar-border) / 0.7);
+}
+
+:root .shell .lite-side-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1 1 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+:root .shell .lite-side-tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+:root .shell .lite-side-tool:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+}
+
+/* ── 新手首页（快速开始） ─────────────────────────────────────── */
+
+:root .shell .lite-home {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 36px;
+}
+
+:root .shell .lite-hero {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  overflow: hidden;
+}
+
+:root .shell .lite-hero-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  flex-wrap: wrap;
+}
+
+:root .shell .lite-hero-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+:root .shell .lite-hero-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--secondary));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+  flex: 0 0 auto;
+}
+
+:root .shell .lite-hero-icon.is-running {
+  background: hsl(var(--status-success) / 0.14);
+  border-color: hsl(var(--status-success) / 0.35);
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-hero-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+:root .shell .lite-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+:root .shell .lite-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+:root .shell .lite-hero-title-row h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 550;
+  background: hsl(var(--secondary));
+  color: hsl(var(--muted-foreground));
+}
+
+:root .shell .lite-pill.is-ok {
+  background: hsl(var(--status-success) / 0.14);
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-pill.is-warn {
+  background: hsl(var(--status-warning) / 0.16);
+  color: hsl(var(--status-warning));
+}
+
+:root .shell .lite-hero-sub {
+  margin: 0;
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
+
+:root .shell .lite-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+:root .shell .lite-hero-actions .cx-primary,
+:root .shell .lite-hero-actions .cx-secondary {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+:root .shell .lite-hero-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 24px;
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--surface-sunken) / 0.55);
+}
+
+:root .shell .lite-hero-foot-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root .shell .lite-hero-foot-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-hero-foot-text span {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ── 3 步新手引导卡片 ─────────────────────────────────────────── */
+
+:root .shell .lite-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+:root .shell .lite-section-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-section-head span {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+:root .shell .lite-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  :root .shell .lite-steps,
+  :root .shell .lite-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:root .shell .lite-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  transition: border-color 140ms ease;
+}
+
+:root .shell .lite-step-card.is-done {
+  border-color: hsl(var(--status-success) / 0.35);
+}
+
+:root .shell .lite-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+:root .shell .lite-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-step-card.is-done .lite-step-num {
+  background: hsl(var(--status-success) / 0.16);
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-step-state {
+  font-size: 11.5px;
+  font-weight: 550;
+  color: hsl(var(--muted-foreground));
+}
+
+:root .shell .lite-step-card.is-done .lite-step-state {
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+:root .shell .lite-step-body strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-step-body p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+:root .shell .lite-step-btn {
+  align-self: flex-start;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+/* ── 快捷概览 3 格卡片 ────────────────────────────────────────── */
+
+:root .shell .lite-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+:root .shell .lite-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+:root .shell .lite-stat-card:hover {
+  border-color: hsl(var(--foreground) / 0.25);
+  background: hsl(var(--accent) / 0.45);
+}
+
+:root .shell .lite-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: hsl(var(--muted-foreground));
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+:root .shell .lite-stat-head svg {
+  width: 15px;
+  height: 15px;
+}
+
+:root .shell .lite-stat-val {
+  font-size: 16px;
+  font-weight: 650;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root .shell .lite-stat-sub {
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ── 新手小贴士 ───────────────────────────────────────────────── */
+
+:root .shell .lite-faq-card {
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  overflow: hidden;
+}
+
+:root .shell .lite-faq-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+:root .shell .lite-faq-item:last-child {
+  border-bottom: 0;
+}
+
+:root .shell .lite-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  font-size: 13px;
+  font-weight: 550;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+}
+
+:root .shell .lite-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+:root .shell .lite-faq-item p {
+  margin: 0;
+  padding: 0 18px 14px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ── 账号与模型页顶部新手提示条 ───────────────────────────────── */
+
+:root .shell .lite-tip-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border-radius: 11px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: hsl(var(--muted-foreground));
+}
+
+:root .shell .lite-tip-banner svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: hsl(var(--status-success));
+}
+
+:root .shell .lite-tip-banner strong {
+  color: hsl(var(--foreground));
+}
+
+/* ── 统一精简设置页顶部分段标签 ───────────────────────────────── */
+
+:root .shell .lite-settings-wrap {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+:root .shell .lite-settings-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  align-self: flex-start;
+  flex-wrap: wrap;
+}
+
+:root .shell .lite-settings-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+:root .shell .lite-settings-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+:root .shell .lite-settings-tab:hover {
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-settings-tab[data-active="true"] {
+  background: hsl(var(--accent));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+:root .shell .lite-about-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+:root .shell .lite-about-hero img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+:root .shell .lite-about-hero h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  font-weight: 650;
+  color: hsl(var(--foreground));
+}
+
+:root .shell .lite-about-hero p {
+  margin: 0;
+  font-size: 12.5px;
+  color: hsl(var(--muted-foreground));
+  line-height: 1.5;
+}
